@@ -1,6 +1,6 @@
 # iccd-to-mets-ecomic
 
-Tool CLI in PHP puro (zero dipendenze esterne) per convertire schede catalografiche **ICCD XML** esportate da **SIGECweb** (normative 2.00 e 3.00) in file **METS ECO-MiC 1.2 (profilo Minimum – Dominio ABAP)** conformi al mapping ufficiale IC-DP.
+Tool CLI in PHP puro (zero dipendenze esterne) per convertire schede catalografiche **ICCD** (file `.xml` o archivi `.zip` esportati da **SIGECweb**, normative `2.00` e `3.00`) in file **METS ECO-MiC 1.2 (profilo Minimum – Dominio ABAP)** conformi al mapping ufficiale IC-DP.
 
 ## Tipologie di schede supportate
 
@@ -12,26 +12,26 @@ Tool CLI in PHP puro (zero dipendenze esterne) per convertire schede catalografi
 ## Requisiti
 
 * PHP **>= 7.4** (consigliato PHP 8.x) da riga di comando (CLI)
-* Estensioni PHP standard `dom` e `libxml` (attive di default)
+* Estensioni PHP standard `dom` e `libxml` (più `zip` se si passano in input direttamente gli archivi `.zip` di SIGECweb)
 
 ## Utilizzo rapido
 
 Convertire uno o più file XML esportati da SIGECweb:
 
 ```bash
-php iccd2mets.php S_3.00_07_00410469.xml RA_2.00_07_00000242.xml D_3.00_07_00280133.xml OA_3.00_07_00024318.xml -o ./output --source=REG07-ABAP-001
+php iccd2mets.php S_3.00_07_00410469.xml RA_2.00_07_00000242.xml -o ./output --source=REG07-ABAP-001
 ```
 
-Oppure convertire tutti i file `.xml` contenuti in una cartella:
-
-```bash
-php iccd2mets.php ./input_sigec -o ./output --source=REG07-ABAP-001
-```
-
-# Direttamente dai pacchetti .zip esportati da SIGECweb (estrae SICCDS.xml):
+Convertire direttamente gli archivi `.zip` esportati da SIGECweb (estrae automaticamente `SICCDS.xml`, `SICCDRA.xml`, `SICCDD.xml`, `SICCDOA.xml`):
 
 ```bash
 php iccd2mets.php *.zip -o ./output --source=REG07-ABAP-001
+```
+
+Oppure convertire tutti i file `.xml` e `.zip` contenuti in una cartella:
+
+```bash
+php iccd2mets.php ./input_sigec -o ./output --source=REG07-ABAP-001
 ```
 
 ### Opzioni disponibili
@@ -58,14 +58,3 @@ php iccd2mets.php *.zip -o ./output --source=REG07-ABAP-001
 * **`titleInfo/title`**: applica la cascata di priorità per tipologia (`SGTT` → `SGTP` per `S`; `OGTN` → `SGTT` → `OGTD OGTT` per `RA`, `D`, `OA`).
 * **`physicalDescription/extent`**: concatenazione in stringa unica con separatore `; ` tra blocchi (`Quantità`, `MIS`, `MIF`, `Formato`) e `, ` tra i sottocampi secondo `TABELLA EXTENT`.
 * **`amdSec` / `fileSec` / `structMap`**: in assenza di immagini master locali, lo script genera una struttura di riferimento conforme al profilo `METS ECO-MiC 1.2` (NISO MIX 2.0, METSRights + DCTERMS, `FILEGRP_ARCHIVE` + `FILEGRP_HIGH`, `structMap PHYSICAL`).
-
-## Comandi per caricare su GitHub
-
-```bash
-git init
-git add iccd2mets.php README.md
-git commit -m "Prima release convertitore ICCD XML -> METS ECO-MiC 1.2 Minimum (ABAP)"
-git branch -M main
-git remote add origin https://github.com/<TUO-UTENTE>/iccd-to-mets-ecomic.git
-git push -u origin main
-```
