@@ -200,9 +200,9 @@ function extractXmlStringsFromZip(string $zipPath): array
             continue;
         }
         $base = strtolower(basename($entryName));
-        if ($base === 'siccds.xml') {
+        if (preg_match('/^siccd[a-z0-9]*\.xml$/i', $base)) {
             $siccdsEntries[] = $entryName;
-        } else {
+        } elseif ($base !== 'informa.xml' && $base !== 'immftan.xml') {
             $xmlEntries[] = $entryName;
         }
     }
